@@ -1,0 +1,53 @@
+### Optional: run these from Visual Studio / VS Code (REST Client) as an alternative to Swagger
+@host = https://localhost:7080
+@token = PASTE_TOKEN_HERE
+@formId = PASTE_FORM_ID_HERE
+
+### Register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "email": "owner@formforge.dev", "password": "Passw0rd!" }
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "owner@formforge.dev", "password": "Passw0rd!" }
+
+### Create form
+POST {{host}}/api/forms
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Contact Form" }
+
+### List my forms
+GET {{host}}/api/forms
+Authorization: Bearer {{token}}
+
+### Visitor submits (JSON)
+POST {{host}}/f/{{formId}}
+Content-Type: application/json
+
+{ "name": "Ali Khan", "email": "ali@example.com", "message": "Hello", "_gotcha": "" }
+
+### Visitor submits (form-encoded)
+POST {{host}}/f/{{formId}}
+Content-Type: application/x-www-form-urlencoded
+
+name=Sara&email=sara%40example.com&message=Hi&_gotcha=
+
+### Spam (honeypot filled)
+POST {{host}}/f/{{formId}}
+Content-Type: application/json
+
+{ "name": "Bot", "_gotcha": "i-am-a-bot" }
+
+### List submissions
+GET {{host}}/api/forms/{{formId}}/submissions
+Authorization: Bearer {{token}}
+
+### Export CSV
+GET {{host}}/api/forms/{{formId}}/submissions/export
+Authorization: Bearer {{token}}

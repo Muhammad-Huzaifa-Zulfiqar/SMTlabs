@@ -1,0 +1,71 @@
+@model ProductListViewModel
+@{ ViewData["Title"] = "Products"; }
+<h2>Products</h2>
+
+<form method="get" class="filters">
+    <input name="search" value="@Model.Search" placeholder="Search by name" />
+    <select name="categoryId" asp-items="Model.Categories">
+        <option value="">All categories</option>
+    </select>
+    <select name="sort">
+        <option value="name" selected="@(Model.Sort == "name")">Name A-Z</option>
+        <option value="name_desc" selected="@(Model.Sort == "name_desc")">Name Z-A</option>
+        <option value="price" selected="@(Model.Sort == "price")">Price low-high</option>
+        <option value="price_desc" selected="@(Model.Sort == "price_desc")">Price high-low</option>
+        <option value="qty" selected="@(Model.Sort == "qty")">Stock low-high</option>
+        <option value="newest" selected="@(Model.Sort == "newest")">Newest first</option>
+    </select>
+    <button type="submit">Filter</button>
+    <a class="btn grey" asp-action="Index">Reset</a>
+    <a class="btn" asp-action="Create" style="margin-left:auto">+ New product</a>
+</form>
+
+<p class="summary">@Model.TotalItems product(s) &middot; total stock value: <strong>@Model.TotalStockValue.ToString("N2")</strong></p>
+
+@if (!Model.Products.Any())
+{
+    <div class="empty"><p><strong>No products found.</strong> Try changing the filters or add a new product.</p></div>
+}
+else
+{
+    <table>
+        <thead>
+        <tr><th>Name</th><th>Category</th><th class="right">Price</th><th class="right">Stock</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model.Products)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td><span class="badge">@p.Category?.Name</span></td>
+                <td class="right">@p.Price.ToString("N2")</td>
+                <td class="right">
+                    @if (p.Quantity == 0) { <span class="badge out">Out of stock</span> }
+                    else if (p.Quantity < 5) { <span class="badge low">Low: @p.Quantity</span> }
+                    else { <span class="badge ok">@p.Quantity</span> }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@p.Id">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@p.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@p.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @if (Model.TotalPages > 1)
+    {
+        <div class="pager">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                if (i == Model.Page) { <span class="current">@i</span> }
+                else
+                {
+                    <a asp-action="Index" asp-route-page="@i" asp-route-search="@Model.Search"
+                       asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort">@i</a>
+                }
+            }
+        </div>
+    }
+}

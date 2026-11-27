@@ -1,0 +1,61 @@
+@page
+@model FormForge.RazorCrud.Pages.Forms.IndexModel
+@{ ViewData["Title"] = "Forms"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Forms</h2>
+    <a asp-page="Create" class="btn btn-primary">+ Create New Form</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5"><input type="text" name="SearchString" value="@Model.SearchString" class="form-control" placeholder="Search by form name..." /></div>
+    <div class="col-md-3">
+        <select name="Status" class="form-select">
+            <option value="">All statuses</option>
+            <option value="active" selected="@(Model.Status == "active")">Active</option>
+            <option value="inactive" selected="@(Model.Status == "inactive")">Inactive</option>
+        </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-secondary">Filter</button> <a asp-page="Index" class="btn btn-link">Clear</a></div>
+</form>
+
+@if (!Model.Forms.Any())
+{
+    <div class="alert alert-info">No forms found.</div>
+}
+else
+{
+<div class="card">
+<table class="table table-hover mb-0">
+    <thead class="table-light">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Forms[0].Name)</th>
+            <th>@Html.DisplayNameFor(m => m.Forms[0].NotificationEmail)</th>
+            <th>@Html.DisplayNameFor(m => m.Forms[0].AllowedDomain)</th>
+            <th>reCAPTCHA</th>
+            <th>Status</th>
+            <th>Submissions</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Forms)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.NotificationEmail</td>
+            <td>@item.AllowedDomain</td>
+            <td>@(item.RecaptchaEnabled ? "Yes" : "No")</td>
+            <td>@if (item.IsActive) { <span class="badge bg-success">Active</span> } else { <span class="badge bg-secondary">Inactive</span> }</td>
+            <td><a asp-page="/Submissions/Index" asp-route-formId="@item.Id">@item.Submissions.Count</a></td>
+            <td class="text-end">
+                <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+}

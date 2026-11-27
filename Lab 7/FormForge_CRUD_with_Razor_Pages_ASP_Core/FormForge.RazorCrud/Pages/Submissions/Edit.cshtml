@@ -1,0 +1,17 @@
+@page "{id:int}"
+@model FormForge.RazorCrud.Pages.Submissions.EditModel
+@{ ViewData["Title"] = "Edit Submission"; ViewData["FormOptions"] = Model.FormOptions; }
+
+<h2>Edit Submission</h2>
+<div class="row"><div class="col-md-6"><div class="card p-4">
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Submission.Id" />
+        <input type="hidden" asp-for="Submission.SubmittedAt" />
+        <partial name="_SubmissionFields" for="Submission" />
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-page="Index" class="btn btn-link">Back to List</a>
+    </form>
+</div></div></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

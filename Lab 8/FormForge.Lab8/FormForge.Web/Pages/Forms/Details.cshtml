@@ -1,0 +1,14 @@
+@page "{id:guid}"
+@model FormForge.Web.Pages.Forms.DetailsModel
+@{ ViewData["Title"] = "Form Details"; }
+<h2>Form Details</h2>
+<dl>
+    <dt>Name</dt><dd>@Model.Form.Name</dd>
+    <dt>Endpoint URL</dt><dd><code>/f/@Model.Form.Id</code></dd>
+    <dt>Notification email</dt><dd>@(Model.Form.NotificationEmail ?? "-")</dd>
+    <dt>Allowed domain</dt><dd>@(Model.Form.AllowedDomain ?? "Any")</dd>
+    <dt>reCAPTCHA</dt><dd>@(Model.Form.RecaptchaEnabled ? "Enabled" : "Disabled")</dd>
+    <dt>Created (UTC)</dt><dd>@Model.Form.CreatedAt.ToString("yyyy-MM-dd HH:mm")</dd>
+</dl>
+<a class="btn" asp-page="Edit" asp-route-id="@Model.Form.Id">Edit</a>
+<a class="btn grey" asp-page="Index">Back to list</a>

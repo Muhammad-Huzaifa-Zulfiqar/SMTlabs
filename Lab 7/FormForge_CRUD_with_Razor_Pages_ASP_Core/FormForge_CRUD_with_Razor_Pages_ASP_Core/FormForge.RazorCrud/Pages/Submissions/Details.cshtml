@@ -1,0 +1,17 @@
+@page "{id:int}"
+@model FormForge.RazorCrud.Pages.Submissions.DetailsModel
+@{ ViewData["Title"] = "Submission Details"; }
+
+<h2>Submission Details</h2>
+<div class="card p-4 mb-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Form</dt><dd class="col-sm-9">@Model.Submission.Form?.Name</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Submission.SenderName)</dt><dd class="col-sm-9">@Model.Submission.SenderName</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Submission.SenderEmail)</dt><dd class="col-sm-9">@Model.Submission.SenderEmail</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Submission.Message)</dt><dd class="col-sm-9">@Model.Submission.Message</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Submission.IsSpam)</dt><dd class="col-sm-9">@(Model.Submission.IsSpam ? "Yes" : "No")</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Submission.SubmittedAt)</dt><dd class="col-sm-9">@Model.Submission.SubmittedAt.ToString("dd MMM yyyy, hh:mm tt")</dd>
+    </dl>
+</div>
+<a asp-page="./Edit" asp-route-id="@Model.Submission.Id" class="btn btn-primary">Edit</a>
+<a asp-page="./Index" class="btn btn-link">Back to List</a>

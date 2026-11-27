@@ -1,0 +1,28 @@
+@model FormForge.RazorCrud.Models.Submission
+@{ var forms = ViewData["FormOptions"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList; }
+<div class="mb-3">
+    <label asp-for="FormId" class="form-label"></label>
+    <select asp-for="FormId" asp-items="forms" class="form-select">
+        <option value="">-- Select form --</option>
+    </select>
+    <span asp-validation-for="FormId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="SenderName" class="form-label"></label>
+    <input asp-for="SenderName" class="form-control" />
+    <span asp-validation-for="SenderName" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="SenderEmail" class="form-label"></label>
+    <input asp-for="SenderEmail" class="form-control" />
+    <span asp-validation-for="SenderEmail" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Message" class="form-label"></label>
+    <textarea asp-for="Message" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Message" class="text-danger"></span>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="IsSpam" class="form-check-input" />
+    <label asp-for="IsSpam" class="form-check-label">Mark as spam</label>
+</div>

@@ -1,0 +1,14 @@
+@page "{id:guid}"
+@model FormForge.Web.Pages.Forms.DeleteModel
+@{ ViewData["Title"] = "Delete Form"; }
+<h2>Delete Form</h2>
+<div class="warn">Are you sure you want to delete <strong>@Model.Form.Name</strong>? This cannot be undone.</div>
+<dl>
+    <dt>Endpoint URL</dt><dd><code>/f/@Model.Form.Id</code></dd>
+    <dt>Notification email</dt><dd>@(Model.Form.NotificationEmail ?? "-")</dd>
+    <dt>Allowed domain</dt><dd>@(Model.Form.AllowedDomain ?? "Any")</dd>
+</dl>
+<form method="post">
+    <button type="submit" class="danger">Yes, delete</button>
+    <a class="btn grey" asp-page="Index">Cancel</a>
+</form>

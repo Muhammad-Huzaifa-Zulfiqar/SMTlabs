@@ -1,0 +1,20 @@
+@model FormForge.Web.Models.Form
+<div class="field">
+    <label asp-for="Name"></label>
+    <input asp-for="Name" />
+    <span class="err" asp-validation-for="Name"></span>
+</div>
+<div class="field">
+    <label asp-for="NotificationEmail"></label>
+    <input asp-for="NotificationEmail" />
+    <span class="err" asp-validation-for="NotificationEmail"></span>
+</div>
+<div class="field">
+    <label asp-for="AllowedDomain"></label>
+    <input asp-for="AllowedDomain" placeholder="example.com" />
+    <span class="err" asp-validation-for="AllowedDomain"></span>
+</div>
+<div class="field check">
+    <input asp-for="RecaptchaEnabled" />
+    <label asp-for="RecaptchaEnabled"></label>
+</div>

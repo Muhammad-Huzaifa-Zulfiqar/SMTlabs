@@ -1,0 +1,5 @@
+html { font-size: 15px; }
+body { margin-bottom: 60px; background: #f7f8fa; }
+.brand { font-weight: 700; color: #4f46e5 !important; }
+.card { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.footer { position: absolute; bottom: 0; width: 100%; line-height: 60px; }

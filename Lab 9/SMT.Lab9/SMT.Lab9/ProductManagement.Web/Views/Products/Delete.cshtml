@@ -1,0 +1,14 @@
+@model Product
+@{ ViewData["Title"] = "Delete Product"; }
+<h2>Delete Product</h2>
+<div class="warn">Are you sure you want to delete <strong>@Model.Name</strong>? This cannot be undone.</div>
+<dl>
+    <dt>Category</dt><dd>@Model.Category?.Name</dd>
+    <dt>Price</dt><dd>@Model.Price.ToString("N2")</dd>
+    <dt>Quantity in stock</dt><dd>@Model.Quantity</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="danger">Yes, delete</button>
+    <a class="btn grey" asp-action="Index">Cancel</a>
+</form>

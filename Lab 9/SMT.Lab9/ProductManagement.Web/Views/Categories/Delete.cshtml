@@ -1,0 +1,10 @@
+@model Category
+@{ ViewData["Title"] = "Delete Category"; }
+<h2>Delete Category</h2>
+<div class="warn">Delete category <strong>@Model.Name</strong>? It currently has <strong>@Model.Products.Count</strong> product(s).
+Categories that still have products cannot be deleted.</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="danger">Yes, delete</button>
+    <a class="btn grey" asp-action="Index">Cancel</a>
+</form>

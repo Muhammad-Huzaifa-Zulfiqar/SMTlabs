@@ -1,0 +1,38 @@
+@page
+@model FormForge.Web.Pages.Forms.IndexModel
+@{ ViewData["Title"] = "My Forms"; }
+<h2>My Forms</h2>
+@if (Model.Message is not null) { <div class="msg">@Model.Message</div> }
+<form method="get" class="toolbar">
+    <input asp-for="Search" placeholder="Search by name" />
+    <button type="submit">Search</button>
+    <a class="btn grey" asp-page="Index">Clear</a>
+    <a class="btn" asp-page="Create" style="margin-left:auto">+ New form</a>
+</form>
+
+@if (!Model.Forms.Any())
+{
+    <div class="empty">
+        @if (string.IsNullOrWhiteSpace(Model.Search)) { <p><strong>No forms yet.</strong> Create your first form.</p> }
+        else { <p>No forms match "@Model.Search".</p> }
+    </div>
+}
+else
+{
+    <table>
+        <tr><th>Name</th><th>Endpoint</th><th>reCAPTCHA</th><th>Actions</th></tr>
+        @foreach (var f in Model.Forms)
+        {
+            <tr>
+                <td>@f.Name</td>
+                <td><code>/f/@f.Id</code></td>
+                <td><span class="badge @(f.RecaptchaEnabled ? "on" : "off")">@(f.RecaptchaEnabled ? "On" : "Off")</span></td>
+                <td>
+                    <a asp-page="Details" asp-route-id="@f.Id">Details</a> |
+                    <a asp-page="Edit" asp-route-id="@f.Id">Edit</a> |
+                    <a asp-page="Delete" asp-route-id="@f.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </table>
+}

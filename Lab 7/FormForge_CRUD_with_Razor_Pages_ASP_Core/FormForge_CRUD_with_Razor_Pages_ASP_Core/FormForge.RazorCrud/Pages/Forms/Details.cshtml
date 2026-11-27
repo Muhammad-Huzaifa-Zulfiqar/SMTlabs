@@ -1,0 +1,42 @@
+@page "{id:int}"
+@model FormForge.RazorCrud.Pages.Forms.DetailsModel
+@{ ViewData["Title"] = "Form Details"; }
+
+<h2>Form Details</h2>
+<div class="card p-4 mb-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Form.Name)</dt><dd class="col-sm-9">@Model.Form.Name</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Form.Description)</dt><dd class="col-sm-9">@Model.Form.Description</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Form.NotificationEmail)</dt><dd class="col-sm-9">@Model.Form.NotificationEmail</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Form.AllowedDomain)</dt><dd class="col-sm-9">@Model.Form.AllowedDomain</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Form.RecaptchaEnabled)</dt><dd class="col-sm-9">@(Model.Form.RecaptchaEnabled ? "Yes" : "No")</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Form.IsActive)</dt><dd class="col-sm-9">@(Model.Form.IsActive ? "Yes" : "No")</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Form.CreatedAt)</dt><dd class="col-sm-9">@Model.Form.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</dd>
+    </dl>
+</div>
+
+<h4>Submissions (@Model.Form.Submissions.Count)</h4>
+@if (!Model.Form.Submissions.Any())
+{
+    <div class="alert alert-info">No submissions yet.</div>
+}
+else
+{
+    <div class="card"><table class="table mb-0">
+        <thead class="table-light"><tr><th>Sender</th><th>Email</th><th>Message</th><th>Spam</th><th>Submitted</th></tr></thead>
+        <tbody>
+        @foreach (var s in Model.Form.Submissions.OrderByDescending(s => s.SubmittedAt))
+        {
+            <tr class="@(s.IsSpam ? "table-danger" : "")">
+                <td>@s.SenderName</td><td>@s.SenderEmail</td><td>@s.Message</td>
+                <td>@(s.IsSpam ? "Yes" : "No")</td><td>@s.SubmittedAt.ToString("dd MMM yyyy HH:mm")</td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+}
+
+<div class="mt-3">
+    <a asp-page="./Edit" asp-route-id="@Model.Form.Id" class="btn btn-primary">Edit</a>
+    <a asp-page="./Index" class="btn btn-link">Back to List</a>
+</div>

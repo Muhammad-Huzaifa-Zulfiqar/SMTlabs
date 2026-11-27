@@ -1,0 +1,11 @@
+@page "{id:guid}"
+@model FormForge.Web.Pages.Forms.EditModel
+@{ ViewData["Title"] = "Edit Form"; }
+<h2>Edit Form</h2>
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="err"></div>
+    <partial name="_FormFields" for="Form" />
+    <button type="submit">Save changes</button>
+    <a class="btn grey" asp-page="Index">Cancel</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

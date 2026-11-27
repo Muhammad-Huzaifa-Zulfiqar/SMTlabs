@@ -1,0 +1,16 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Dashboard"; }
+
+<h2 class="mb-1">Dashboard</h2>
+<p class="text-muted">FormForge – hosted form backend for static websites</p>
+
+<div class="row g-3 my-3">
+    <div class="col-md-3"><div class="card p-3"><div class="text-muted">Forms</div><div class="fs-2 fw-bold">@Model.FormCount</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-muted">Active Forms</div><div class="fs-2 fw-bold">@Model.ActiveCount</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-muted">Submissions</div><div class="fs-2 fw-bold">@Model.SubmissionCount</div></div></div>
+    <div class="col-md-3"><div class="card p-3"><div class="text-muted">Spam</div><div class="fs-2 fw-bold text-danger">@Model.SpamCount</div></div></div>
+</div>
+
+<a class="btn btn-primary" asp-page="/Forms/Create">+ Create Form</a>
+<a class="btn btn-outline-primary" asp-page="/Submissions/Create">+ Add Submission</a>

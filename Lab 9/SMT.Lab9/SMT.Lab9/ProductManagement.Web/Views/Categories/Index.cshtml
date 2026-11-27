@@ -1,0 +1,28 @@
+@model List<Category>
+@{ ViewData["Title"] = "Categories"; }
+<h2>Categories</h2>
+<p><a class="btn" asp-action="Create">+ New category</a></p>
+@if (!Model.Any())
+{
+    <div class="empty"><p><strong>No categories yet.</strong></p></div>
+}
+else
+{
+    <table>
+        <thead><tr><th>Name</th><th>Description</th><th class="right">Products</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.Description</td>
+                <td class="right">@c.Products.Count</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@c.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@c.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
